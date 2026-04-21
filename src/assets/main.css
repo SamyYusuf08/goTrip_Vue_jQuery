@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --main_color: #0f1f1c;
+    --opacity_color: rgb(15, 31, 28, 0.5);
+    --main_background: #f6f6f6;
+
+    --container_width: 1270px;
+    --container_padding: 15px;
+    --container_maxWidth: 1440px;
+}
+
+/* common styles  */
+/* base--start */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    color: #0F1F1C;
+    background: #f6f6f6;
+}
+
+img  {max-width: 100%;}
+
+ul {list-style: none;}
+
+a {
+    text-decoration: none;
+    transition: all 400ms ease; 
+    /* color: #fff; */
+    color: #0F1F1C;
+    font-weight: 300;
+}
+
+.container {
+    max-width: 1270px;
+    width: 86%;
+    margin: 0 auto; 
+}
+
+/* logo */
+.logo {
+    font-weight:600;
+    font-size: 20px;
+    transition: all 500ms ease;
+}
+
+.logo:hover {color: #e88463;}
+
+/* button */
+.btn {
+    font-family: "Poppins", sans-serif;
+    padding: 10px 30px;
+    background: linear-gradient(129.54deg, #ff7b4e 15.57%, #ff584e 95.03%), #ffffff;
+    border-radius: 25px;
+    border: none;
+    color: #fff;
+    transition: all 500ms ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
