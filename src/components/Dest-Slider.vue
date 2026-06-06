@@ -1,86 +1,176 @@
 <script>
-    export default{
-    name: "Slider",
+export default {
+  name: "DestSlider",
+
+  data() {
+    return {
+      currentIndex: 1,
+
+      slides: [
+        new URL("../assets/images/dest_sky.svg", import.meta.url).href,
+        new URL("../assets/images/dest_forest1.svg", import.meta.url).href,
+        new URL("../assets/images/dest_way1.svg", import.meta.url).href,
+        new URL("../assets/images/dest_mountain1.svg", import.meta.url).href,
+        new URL("../assets/images/dest_seaPath.svg", import.meta.url).href,
+        new URL("../assets/images/dest_manBridge.svg", import.meta.url).href,
+      ],
+    };
+  },
+
+  //   computed: {
+  //     trackStyle() {
+  //       return {
+  //         transform: `translateX(calc(50% - ${this.currentIndex * 355 + 190}px))`,
+  //       };
+  //     },
+  //   },
+  computed: {
+    trackStyle() {
+      const slideWidth = window.innerWidth <= 1100 ? 225 : 355;
+      const offset = window.innerWidth <= 1100 ? 140 : 190; // при необходимости подберите
+
+      return {
+        transform: `translateX(calc(50% - ${this.currentIndex * slideWidth + offset}px))`,
+      };
+    },
+  },
+
+  methods: {
+    nextSlide() {
+      if (this.currentIndex < this.slides.length - 1) {
+        this.currentIndex++;
+      }
+    },
+
+    prevSlide() {
+      if (this.currentIndex > 0) {
+        this.currentIndex--;
+      }
+    },
+  },
 };
-    // src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" ;
-    // src="https://ajax.googleapis.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"   
-    // src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-MXe5EK5gyK+fbhwQy/dukwz9fw71HZcsM4KsyDBDTvMyjymkiO0M5qqU0lF4vqLI4VnKf1+DIKf1GM6RFkO8PA==" crossorigin="anonymous" referrerpolicy="no-referrer" ;
-    // src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer";
 </script>
 
 <template>
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.css" integrity="sha512-OTcub78R3msOCtY3Tc6FzeDJ8N9qvQn1Ph49ou13xgA9VsH9+LRxoFU6EqLhW4+PKRfU+/HReXmSZXHEkpYoOA==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
-    <div class="dest_slider">
-        <div class="owl-carousel">
-            <img class="slider_item" src="../assets/images/dest_sky.svg" alt="">
-            <img class="slider_item" src="../assets/images/dest_forest1.svg" alt="">
-            <img class="slider_item" src="../assets/images/dest_way1.svg" alt="">
-            <img class="slider_item" src="../assets/images/dest_mountain1.svg" alt="">
-            <img class="slider_item" src="../assets/images/dest_seaPath.svg" alt="">
-            <img class="slider_item" src="../assets/images/dest_manBridge.svg" alt="">
+  <div class="dest_slider">
+    <img
+      class="slider_prew"
+      src="../assets/images/arrow_leftRound.svg"
+      alt=""
+      @click="prevSlide"
+    />
+
+    <div class="slider_viewport">
+      <div class="slider_track" :style="trackStyle">
+        <div
+          v-for="(slide, index) in slides"
+          :key="index"
+          class="slide"
+          :class="{ active: index === currentIndex }"
+        >
+          <img :src="slide" class="slider_item" />
         </div>
-        <img class="slider_prew" src="../assets/images/arrow_leftRound.svg" alt="arrow">
-        <img class="slider_next" src="../assets/images/arrow_rightRound.svg" alt="arrow">
+      </div>
     </div>
+
+    <img
+      class="slider_next"
+      src="../assets/images/arrow_rightRound.svg"
+      alt=""
+      @click="nextSlide"
+    />
+  </div>
 </template>
 
-
 <style scoped>
-/* destinations images (slider) */
 .dest_slider {
-    display: flex;
-    align-items: center;
-    justify-content: none;
-    max-width: 1173px;
-    flex-shrink: 0;
-    margin-top: 50px;
-    margin-bottom: 50px;
-    position: relative;
+  position: relative;
+  width: 100%;
 }
 
-/* slider buttons (prew, next) */
-.slider_prew {
-    position: absolute;
-    top: 50%;
-    left: -0;
-    transform: translateY(-50%);
-    z-index: 2;
-    justify-content: flex-start;
-} 
+.slider_viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.slider_track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.7s ease;
+}
+
+.slide {
+  flex-shrink: 0;
+}
+
+.slider_item {
+  width: 335px;
+  border-radius: 35px;
+  transition: all 0.7s ease;
+  opacity: 0.5;
+}
+
+.active .slider_item {
+  width: 380px;
+  opacity: 1;
+}
+
+.slider_prew,
 .slider_next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.slider_prew {
+  left: 0;
+}
+
+.slider_next {
+  right: 0;
+}
+
+/* adaptive */
+@media (min-width: 1400px) {
+  .slider_next {
+    right: 10vw;
+  }
+}
+
+@media (max-width: 1100px) {
+  .slider_track {
+    gap: 10px;
+  }
+
+  .slider_item {
+    width: 225px;
+    border-radius: 25px;
+  }
+
+  .active .slider_item {
+    width: 280px;
+    opacity: 1;
+  }
+
+  .slider_prew,
+  .slider_next {
     position: absolute;
     top: 50%;
-    right: -0;
     transform: translateY(-50%);
-    z-index: 2;
-    justify-content: flex-end;
-} 
+    cursor: pointer;
+    z-index: 10;
+  }
 
-.dest_slider .owl-carousel .owl-stage-outer .owl-stage{
-    display: flex;
-    align-items: center;
-}
+  .slider_prew,
+  .slider_next {
+    height: 5vw;
+  }
 
-.slider_item{
-    transition: all 700ms ease;
-    border-radius: 35px;
+  .slider_next {
+    right: 2vw;
+  }
 }
-
-.dest_slider .active .slider_item:not(.center) {
-    width: 335px;
-    margin: 0 auto;
-    /* margin-top: 27px; */ /* instead  align-items: center; */
-}
-
-/* onFocusImage  */
-.destination .dest_slider .center  .slider_item {
-    width: 380px;
-    /* margin-top: 0; */ /* instead  align-items: center; */
-}
-.active::after {
-    display: none;
-}
-
 </style>
-
